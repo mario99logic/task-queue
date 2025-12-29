@@ -2,7 +2,13 @@ package queue
 
 import (
 	"encoding/json"
+	"errors"
 	"time"
+)
+
+var (
+	ErrInvalidTaskType = errors.New("task type is required")
+	ErrTaskNotFound    = errors.New("task not found")
 )
 
 type TaskStatus string
@@ -20,6 +26,7 @@ type Task struct {
 	Payload     json.RawMessage `json:"payload"`
 	Status      TaskStatus      `json:"status"`
 	Result      string          `json:"result,omitempty"`
+	Error       string          `json:"error,omitempty"`
 	CreatedAt   time.Time       `json:"created_at"`
 	StartedAt   *time.Time      `json:"started_at,omitempty"`
 	CompletedAt *time.Time      `json:"completed_at,omitempty"`

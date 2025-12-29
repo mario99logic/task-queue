@@ -11,7 +11,7 @@ var (
 	ErrNotFound   = errors.New("task not found")
 )
 
-type queue interface {
+type Queue interface {
 	// Enqueue adds the task to the queue.
 	Enqueue(task *Task) error
 

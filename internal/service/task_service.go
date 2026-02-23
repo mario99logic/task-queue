@@ -30,7 +30,7 @@ func (s *TaskService) CreateTask(input CreateTaskInput) (*queue.Task, error) {
 		return nil, queue.ErrInvalidTaskType
 	}
 
-	// Set defaults
+	// Set defaults.
 	if input.MaxRetries == 0 {
 		input.MaxRetries = 3
 	}
